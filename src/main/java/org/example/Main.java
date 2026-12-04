@@ -9,7 +9,16 @@ public class Main {
     private static int energia = 6;
     private static int diversion = 6;
     public static void main(String[] args) {
-        menuPrincipal();
+        int opcion;
+
+        do {
+            opcion = menuPrincipal();
+
+            if (opcion == 1) {
+                mostrarEstado();
+            }
+
+        } while (opcion != 0);
     }
 
     private static int menuPrincipal() {

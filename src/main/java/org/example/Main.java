@@ -5,7 +5,9 @@ import java.util.Scanner;
 public class Main {
 
     private static final Scanner teclado = new Scanner(System.in);
-
+    private static int saciedad = 6;
+    private static int energia = 6;
+    private static int diversion = 6;
     public static void main(String[] args) {
         menuPrincipal();
     }
@@ -36,5 +38,32 @@ public class Main {
         } while (opcion < 0 || opcion > 4);
 
         return opcion;
+    }
+    private static void mostrarEstado() {
+        if (saciedad <= 0 || energia <= 0 || diversion <= 0) {
+            System.out.println("(x_x) :( Game Over ):");
+            System.out.println(" /|_|\\");
+            System.out.println("  | |");
+        } else if (saciedad <= 4) {
+            System.out.println("(•︵•) ¡Tengo hambre!");
+            System.out.println(" /|x|\\");
+            System.out.println("  | |");
+        } else if (energia <= 4) {
+            System.out.println("(-_-) Zzz");
+            System.out.println(" /|_|\\");
+            System.out.println("  | |");
+        } else if (diversion <= 4) {
+            System.out.println("(-︵-) Estoy aburrido");
+            System.out.println(" /|_|\\ ¡Juega conmigo!");
+            System.out.println("  / \\");
+        } else if (saciedad > 5 && energia > 5 && diversion > 5) {
+            System.out.println("(•‿•) ¡Estoy feliz!");
+            System.out.println(" /|_|\\");
+            System.out.println("  | |");
+        } else {
+            System.out.println("(^_^) Estoy bien");
+            System.out.println(" /|_|\\");
+            System.out.println("  | |");
+        }
     }
 }

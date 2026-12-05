@@ -16,6 +16,8 @@ public class Main {
 
             if (opcion == 1) {
                 mostrarEstado();
+            } else if (opcion == 2) {
+                comer();
             }
 
         } while (opcion != 0);
@@ -73,6 +75,15 @@ public class Main {
             System.out.println("(^_^) Estoy bien");
             System.out.println(" /|_|\\");
             System.out.println("  | |");
+        }
+
+    }
+    private static void comer() {
+        if (saciedad < 10) {
+            saciedad = Math.min(10, saciedad + 5);
+            diversion = Math.max(0, diversion - 1);
+        } else {
+            System.out.println("No tengo hambre");
         }
     }
 }

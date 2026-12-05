@@ -80,8 +80,9 @@ public class Main {
     }
     private static void comer() {
         if (saciedad < 10) {
-            saciedad = Math.min(10, saciedad + 5);
+            saciedad = Math.min(10, saciedad + 3);
             diversion = Math.max(0, diversion - 1);
+            mostrarEstado();
         } else {
             System.out.println("No tengo hambre");
         }

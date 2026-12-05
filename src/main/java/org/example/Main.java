@@ -85,28 +85,30 @@ public class Main {
     }
     private static void comer() {
         if (saciedad < 10) {
-            saciedad = Math.min(10, saciedad + 3);
+            saciedad = Math.min(10, saciedad + 4);
             diversion = Math.max(0, diversion - 1);
             mostrarEstado();
         } else {
             System.out.println("No tengo hambre");
         }
     }
+
     private static void jugar() {
         if (diversion < 10) {
-            diversion = Math.min(10, diversion + 3);
+            diversion = Math.min(10, diversion + 4);
             saciedad = Math.max(0, saciedad - 1);
-            energia = Math.max(0, energia - 1);
+            energia = Math.max(0, energia - 2);
             mostrarEstado();
         } else {
             System.out.println("Ahora no me apetece jugar");
         }
     }
+
     private static void dormir() {
         if (energia < 10) {
-            energia = Math.min(10, energia + 3);
-            saciedad = Math.max(0, saciedad - 3);
-            diversion = Math.max(0, diversion - 2);
+            energia = Math.min(10, energia + 4);
+            saciedad = Math.max(0, saciedad - 2);
+            diversion = Math.max(0, diversion - 1);
             mostrarEstado();
         } else {
             System.out.println("No tengo sueño");

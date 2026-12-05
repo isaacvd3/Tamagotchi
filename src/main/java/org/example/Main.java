@@ -20,9 +20,12 @@ public class Main {
                 comer();
             } else if (opcion == 3) {
                 jugar();
+            } else if (opcion == 4) {
+                dormir();
             }
 
-        } while (opcion != 0);
+        } while (opcion != 0 && saciedad > 0
+                && energia > 0 && diversion > 0);
     }
 
     private static int menuPrincipal() {
@@ -97,6 +100,16 @@ public class Main {
             mostrarEstado();
         } else {
             System.out.println("Ahora no me apetece jugar");
+        }
+    }
+    private static void dormir() {
+        if (energia < 10) {
+            energia = Math.min(10, energia + 3);
+            saciedad = Math.max(0, saciedad - 3);
+            diversion = Math.max(0, diversion - 2);
+            mostrarEstado();
+        } else {
+            System.out.println("No tengo sueño");
         }
     }
 }

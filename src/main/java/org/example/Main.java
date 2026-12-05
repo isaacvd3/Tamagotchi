@@ -18,6 +18,8 @@ public class Main {
                 mostrarEstado();
             } else if (opcion == 2) {
                 comer();
+            } else if (opcion == 3) {
+                jugar();
             }
 
         } while (opcion != 0);
@@ -85,6 +87,16 @@ public class Main {
             mostrarEstado();
         } else {
             System.out.println("No tengo hambre");
+        }
+    }
+    private static void jugar() {
+        if (diversion < 10) {
+            diversion = Math.min(10, diversion + 3);
+            saciedad = Math.max(0, saciedad - 1);
+            energia = Math.max(0, energia - 1);
+            mostrarEstado();
+        } else {
+            System.out.println("Ahora no me apetece jugar");
         }
     }
 }

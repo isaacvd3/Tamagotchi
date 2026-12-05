@@ -22,6 +22,8 @@ public class Main {
                 jugar();
             } else if (opcion == 4) {
                 dormir();
+            } else if (opcion == 5) {
+                acariciar();
             }
 
         } while (opcion != 0 && saciedad > 0
@@ -36,6 +38,7 @@ public class Main {
             System.out.println("2. Comer");
             System.out.println("3. Jugar");
             System.out.println("4. Dormir");
+            System.out.println("5. Acariciar");
             System.out.println("----------------");
             System.out.println("0. Salir");
             System.out.print("Seleccione una opción del menú: ");
@@ -47,11 +50,11 @@ public class Main {
                 opcion = -1;
             }
 
-            if (opcion < 0 || opcion > 4) {
+            if (opcion < 0 || opcion > 5) {
                 System.out.println("Opción no válida.");
             }
 
-        } while (opcion < 0 || opcion > 4);
+        } while (opcion < 0 || opcion > 5);
 
         return opcion;
     }
@@ -112,6 +115,16 @@ public class Main {
             mostrarEstado();
         } else {
             System.out.println("No tengo sueño");
+        }
+    }
+    private static void acariciar() {
+        if (diversion < 10) {
+            diversion = Math.min(10, diversion + 1);
+            energia = Math.max(0, energia - 1);
+            System.out.println("¡Gracias por acariciarme!");
+            mostrarEstado();
+        } else {
+            System.out.println("¡Ya estoy muy contento!");
         }
     }
 }
